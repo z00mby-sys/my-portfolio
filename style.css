@@ -128,3 +128,105 @@ body {
     color: var(--text);
 }
 a { color: var(--accent); }
+/* ===== РАСКЛАДКА С САЙДБАРОМ ===== */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== БОКОВОЕ МЕНЮ ===== */
+.sidebar {
+    width: 260px;
+    background: var(--card-bg);
+    padding: 2rem 1.5rem;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    text-align: center;
+}
+
+.sidebar-header .avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+}
+
+.sidebar-header h1 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar-header .subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* ===== НАВИГАЦИЯ В САЙДБАРЕ ===== */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background: #f3f4f6;
+    text-decoration: none;
+}
+
+.nav-link.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* ===== КОНТЕНТ ===== */
+.content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 900px;
+}
+
+.content .section {
+    margin-bottom: 2rem;
+}
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 1.5rem 1rem;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .content {
+        padding: 1.5rem 1rem;
+    }
+}
