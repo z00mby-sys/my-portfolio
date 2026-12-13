@@ -88,11 +88,37 @@ img {
     font-weight: 500;
 }
 
-.contacts-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    list-style: none;
+/* ===== ССЫЛКИ В КОНТАКТАХ ===== */
+.contacts-list a {
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+}
+
+.contacts-list a:hover {
+    opacity: 0.8;
+    transform: translateY(-2px); /* Легкий прыжок вверх */
+}
+
+/* VK — синий */
+.contacts-list a[href*="vk."] {
+    color: #0077FF;
+}
+
+/* Email — белый/серый */
+.contacts-list a[href^="mailto:"] {
+    color: #e5e7eb;
+}
+
+/* WhatsApp — зеленый */
+.contacts-list a[href*="wa.me"] {
+    color: #25D366;
+}
+
+/* MAX — оранжевый/фиолетовый (выберите свой) */
+.contacts-list a[href*="max.ru"] {
+    color: #FF6B00; /* или любой другой цвет */
 }
 /* ===== МОБИЛЬНАЯ ВЕРСИЯ (если экран ≤ 600px) ===== */
 @media (max-width: 600px) {
