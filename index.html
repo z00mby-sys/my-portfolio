@@ -8,47 +8,73 @@
 </head>
 <body>
 <body>
-    <header class="header">
-        <img src="images/avatar.jpg" alt="Фото Сороченков Игорь" class="avatar">
-        <h1>Сороченков Игорь</h1>
-        <p class="subtitle">Frontend-разработчик</p>
-        <nav class="nav">
-            <a href="#about">Обо мне</a>
-            <a href="#skills">Навыки</a>
-            <a href="#contacts">Контакты</a>
-        </nav>
-    </header>
+    <div class="layout">
+        <!-- Боковое меню -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/avatar.jpg" alt="Фото Сороченкова Игоря" class="avatar">
+                <h1>Иван Иванов</h1>
+                <p class="subtitle">Frontend-разработчик</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#about" class="nav-link active">Обо мне</a>
+                <a href="#skills" class="nav-link">Навыки</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+        </aside>
 
-    <main>
-        <section id="about" class="section">
-            <h2>Обо мне</h2>
-            <p>Привет! Я начинающий frontend-разработчик. 
-               Учусь создавать удобные и красивые сайты.</p>
-        </section>
+        <!-- Основной контент -->
+        <main class="content">
+            <section id="about" class="section">
+                <h2>Обо мне</h2>
+                <p>Привет! Я начинающий frontend-разработчик. 
+                   Учусь создавать удобные и красивые сайты. 
+                   Люблю чистый код и внимание к деталям.</p>
+            </section>
 
-        <section id="skills" class="section">
-            <h2>Навыки</h2>
-            <ul class="skills-list">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Git</li>
-            </ul>
-        </section>
+            <section id="skills" class="section">
+                <h2>Навыки</h2>
+                <ul class="skills-list">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Git</li>
+                </ul>
+            </section>
 
-        <section id="contacts" class="section">
-            <h2>Контакты</h2>
-            <ul class="contacts-list">
-                <li><a href="https://github.com/username">GitHub</a></li>
-                <li><a href="https://t.me/username">Telegram</a></li>
-                <li><a href="mailto:email@example.com">Email</a></li>
-            </ul>
-        </section>
-    </main>
+            <section id="contacts" class="section">
+                <h2>Контакты</h2>
+                <ul class="contacts-list">
+                    <li><a href="https://github.com/z00mby-sys">GitHub</a></li>
+                    <li><a href="https://t.me/username">Telegram</a></li>
+                    <li><a href="mailto:soro4yonkov535@gmail.com">Email</a></li>
+                </ul>
+            </section>
+        </main>
+    </div>
 
     <footer class="footer">
-        <p>© 2025 Сороченков Игорь</p>
+        <p>© 2026 Сороченков Игорь</p>
     </footer>
-</body>
+    <script>
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
 </body>
 </html>
