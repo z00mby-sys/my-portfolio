@@ -17,8 +17,8 @@
                 <p class="subtitle">Frontend-разработчик</p>
             </div>
             <nav class="sidebar-nav">
+                <a href="#" class="nav-link" id="open-contract">Договор</a>
                 <a href="#about" class="nav-link active">Обо мне</a>
-                <a href="#skills" class="nav-link">Навыки</a>
                 <a href="#contacts" class="nav-link">Контакты</a>
             </nav>
         </aside>
@@ -53,6 +53,34 @@
     </div>
 
     <footer class="footer">
+        <!-- Модальное окно договора -->
+<div class="modal" id="contract-modal">
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Закрыть">&times;</button>
+        <h2>Договор оказания услуг</h2>
+        <div class="modal-body">
+            <p><strong>1. Предмет договора</strong></p>
+            <p>Исполнитель обязуется оказать услуги по разработке сайта-визитки, а Заказчик обязуется принять и оплатить эти услуги.</p>
+
+            <p><strong>2. Сроки</strong></p>
+            <p>Сроки выполнения работ согласовываются сторонами отдельно и фиксируются в приложении к договору.</p>
+
+            <p><strong>3. Стоимость и порядок расчётов</strong></p>
+            <p>Стоимость услуг определяется индивидуально. Оплата производится в два этапа: 50% предоплата, 50% после сдачи проекта.</p>
+
+            <p><strong>4. Права и обязанности сторон</strong></p>
+            <p>Исполнитель обязуется выполнить работы качественно и в срок. Заказчик обязуется предоставить необходимые материалы и своевременно оплатить услуги.</p>
+
+            <p><strong>5. Ответственность сторон</strong></p>
+            <p>Стороны несут ответственность в соответствии с законодательством РФ.</p>
+
+            <p><strong>6. Заключительные положения</strong></p>
+            <p>Договор вступает в силу с момента подписания и действует до полного исполнения обязательств.</p>
+
+            <p><em>Это демонстрационный текст. Замените его на реальный договор при необходимости.</em></p>
+        </div>
+    </div>
+</div>
         <p>© 2026 Сороченков Игорь</p>
     </footer>
     <script>
@@ -88,6 +116,36 @@
         layout.classList.toggle('collapsed');
         const isCollapsed = layout.classList.contains('collapsed');
         localStorage.setItem('sidebarCollapsed', isCollapsed);
+    });
+</script>
+<script>
+    const openBtn = document.getElementById('open-contract');
+    const modal = document.getElementById('contract-modal');
+    const closeBtn = modal.querySelector('.modal-close');
+
+    // Открыть
+    openBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        modal.classList.add('open');
+    });
+
+    // Закрыть по крестику
+    closeBtn.addEventListener('click', () => {
+        modal.classList.remove('open');
+    });
+
+    // Закрыть по клику на фон
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('open');
+        }
+    });
+
+    // Закрыть по Esc
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+            modal.classList.remove('open');
+        }
     });
 </script>
 </body>
