@@ -230,3 +230,42 @@ a { color: var(--accent); }
         padding: 1.5rem 1rem;
     }
 }
+/* ===== КНОПКА-ГАМБУРГЕР ===== */
+.menu-toggle {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: background 0.2s;
+}
+
+.menu-toggle:hover {
+    background: #f3f4f6;
+}
+
+/* ===== СВЁРНУТОЕ СОСТОЯНИЕ ===== */
+.layout.collapsed .sidebar {
+    margin-left: -260px;   /* ширина сайдбара */
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar {
+    transition: margin-left 0.3s ease, opacity 0.3s ease;
+}
+
+/* На мобильных кнопка не нужна — меню и так сверху */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: none;
+    }
+}
