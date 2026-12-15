@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сороченков Игорь — Frontend-разработчик</title>
+    <title>Алёна Сороченкова — Преподаватель английского языка</title>
+    <!-- Подключаем красивый шрифт для договора -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,47 +15,61 @@
     <div class="layout">
         <!-- Боковое меню -->
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <img src="images/avatar.jpg" alt="Фото Сороченкова Игоря" class="avatar">
-                <h1>Сороченков Игорь</h1>
-                <p class="subtitle">Frontend-разработчик</p>
-            </div>
+           <div class="sidebar-header">
+    <img src="images/avatar.jpg" alt="Фото Игоря Сороченкова" class="avatar">
+    <h1>Алёна Сороченкова</h1>
+    <p class="subtitle">Преподаватель английского</p>
+</div>
             <nav class="sidebar-nav">
-                <a href="#" class="nav-link" id="open-contract">Договор</a>
-                <a href="#about" class="nav-link active">Обо мне</a>
-                <a href="#contacts" class="nav-link">Контакты</a>
-            </nav>
+    <a href="#about" class="nav-link active">Обо мне</a>
+    <a href="#services" class="nav-link">Услуги</a>
+    <a href="#" class="nav-link" id="open-contract">Договор</a>
+    <a href="#reviews" class="nav-link">Отзывы</a>
+    <a href="#contacts" class="nav-link">Контакты</a>
+</nav>
         </aside>
-
         <!-- Основной контент -->
         <main class="content">
-            <section id="about" class="section">
-                <h2>Обо мне</h2>
-                <p>Привет! Я начинающий frontend-разработчик. 
-                   Учусь создавать удобные и красивые сайты. 
-                   Люблю чистый код и внимание к деталям.</p>
-            </section>
+    <!-- 1. Обо мне -->
+    <section id="about" class="section">
+        <h2>Обо мне</h2>
+        <p>Преподаватель английского языка с опытом работы 7 лет. Специализируюсь на обучении взрослых и подростков по коммуникативной методике (Communicative Approach). Помогаю преодолеть языковой барьер, ставлю естественное произношение и вывожу лексику в актив. Требовательна к деталям, но создаю комфортную атмосферу на уроках: ошибки — это часть прогресса, а не повод для стресса. Работаю как индивидуально, так и с группами (до 5 человек).</p>
+    </section>
 
-            <section id="skills" class="section">
-                <h2>Навыки</h2>
-                <ul class="skills-list">
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                    <li>Git</li>
-                </ul>
-            </section>
+    <!-- 2. Услуги -->
+    <section id="services" class="section">
+        <h2>Услуги</h2>
+        <ul class="services-list">
+            <li>Подготовка к IELTS / TOEFL</li>
+            <li>Разговорный английский (Speaking Club)</li>
+            <li>Деловой английский (Business English)</li>
+            <li>Индивидуальные занятия онлайн</li>
+        </ul>
+    </section>
 
-            <section id="contacts" class="section">
-                <h2>Контакты</h2>
-                <ul class="contacts-list">
-                    <li><a href="https://vk.ru/sereval">VK</a></li>
-                    <li><a href="mailto:soro4yonkov535@gmail.com">Email</a></li>
-                    <li><a href="https://wa.me/ВАШ_НОМЕР" target="_blank">WhatsApp</a></li>
-                    <li><a href="https://max.ru/u/ВАША_ССЫЛКА" target="_blank">MAX</a></li>
-                </ul>
-            </section>
-        </main>
+    <!-- 3. Отзывы -->
+    <section id="reviews" class="section">
+        <h2>Отзывы</h2>
+        <div id="reviews-list" class="reviews-list"></div>
+        <form id="review-form" class="review-form">
+            <h3>Оставить отзыв</h3>
+            <input type="text" id="review-name" placeholder="Ваше имя" required>
+            <textarea id="review-text" placeholder="Ваш отзыв..." rows="3" required></textarea>
+            <button type="submit">Отправить</button>
+        </form>
+    </section>
+
+    <!-- 4. Контакты -->
+    <section id="contacts" class="section">
+        <h2>Контакты</h2>
+        <ul class="contacts-list">
+            <li><a href="https://vk.ru/sereval">VK</a></li>
+            <li><a href="mailto:soro4yonkov535@gmail.com">Email</a></li>
+            <li><a href="https://wa.me/79041186436" target="_blank">WhatsApp</a></li>
+            <li><a href="https://max.ru/u/ВАША_ССЫЛКА" target="_blank">MAX</a></li>
+        </ul>
+    </section>
+</main>
     </div>
 
     <footer class="footer">
@@ -85,70 +103,98 @@
 </div>
         <p>© 2026 Сороченков Игорь</p>
     </footer>
-    <script>
-    const sections = document.querySelectorAll('.section');
-    const navLinks = document.querySelectorAll('.nav-link');
+   <!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+    // === ИНИЦИАЛИЗАЦИЯ SUPABASE ===
+    const sb = window.supabase.createClient(
+        'https://eigirkdaigaosprciugf.supabase.co',
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpZ2lya2RhaWdhb3NwcmNpdWdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMjc4NDUsImV4cCI6MjExMjkwMzg0NX0.SSxeq0Yt5LJZv3xu4xEZdREjqW8PeOK9T37QSALV_1Y'  // ← вставьте сюда реальный anon key из Supabase
+    );
+
+    // === 1. ПОДСВЕТКА ПРИ ПРОКРУТКЕ ===
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-link:not(#open-contract)');
     window.addEventListener('scroll', () => {
         let current = '';
         sections.forEach(section => {
             const sectionTop = section.offsetTop - 100;
-            if (window.scrollY >= sectionTop) {
-                current = section.getAttribute('id');
-            }
+            if (window.scrollY >= sectionTop) current = section.getAttribute('id');
         });
         navLinks.forEach(link => {
             link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + current) {
-                link.classList.add('active');
-            }
+            if (link.getAttribute('href') === '#' + current) link.classList.add('active');
         });
     });
-    </script>
-    <script>
-    const layout = document.querySelector('.layout');
-    const toggle = document.querySelector('.menu-toggle');
 
-    // Восстанавливаем состояние из localStorage
-    if (localStorage.getItem('sidebarCollapsed') === 'true') {
-        layout.classList.add('collapsed');
-        toggle.textContent = '☰';
-    }
-    toggle.addEventListener('click', () => {
-        layout.classList.toggle('collapsed');
-        const isCollapsed = layout.classList.contains('collapsed');
-        localStorage.setItem('sidebarCollapsed', isCollapsed);
-    });
-</script>
-<script>
+    // === 2. МОДАЛЬНОЕ ОКНО "ДОГОВОР" ===
     const openBtn = document.getElementById('open-contract');
     const modal = document.getElementById('contract-modal');
     const closeBtn = modal.querySelector('.modal-close');
+    const allLinks = document.querySelectorAll('.nav-link');
 
-    // Открыть
+    function closeModal() {
+        modal.classList.remove('open');
+        window.dispatchEvent(new Event('scroll'));
+    }
+
     openBtn.addEventListener('click', (e) => {
         e.preventDefault();
         modal.classList.add('open');
+        allLinks.forEach(l => l.classList.remove('active'));
+        openBtn.classList.add('active');
     });
-
-    // Закрыть по крестику
-    closeBtn.addEventListener('click', () => {
-        modal.classList.remove('open');
-    });
-
-    // Закрыть по клику на фон
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.classList.remove('open');
-        }
-    });
-
-    // Закрыть по Esc
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) {
-            modal.classList.remove('open');
-        }
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
     });
+
+    // === 3. ОТЗЫВЫ (через Supabase) ===
+    const reviewsList = document.getElementById('reviews-list');
+    const reviewForm = document.getElementById('review-form');
+
+    async function loadReviews() {
+        const { data, error } = await sb
+            .from('reviews')
+            .select('*')
+            .order('created_at', { ascending: false });
+        if (error) { console.error(error); return; }
+
+        reviewsList.innerHTML = '';
+        if (!data || data.length === 0) {
+            reviewsList.innerHTML = '<p class="review-date">Пока нет отзывов. Будьте первым!</p>';
+            return;
+        }
+        data.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'review-item';
+            div.innerHTML = `
+                <strong>${r.name}</strong>
+                <p>${r.text}</p>
+                <span class="review-date">${new Date(r.created_at).toLocaleDateString('ru-RU')}</span>
+            `;
+            reviewsList.appendChild(div);
+        });
+    }
+
+    reviewForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('review-name').value.trim();
+        const text = document.getElementById('review-text').value.trim();
+        if (!name || !text) return;
+
+        const { error } = await sb.from('reviews').insert({ name, text });
+        if (error) { alert('Ошибка: ' + error.message); return; }
+        reviewForm.reset();
+        loadReviews();
+    });
+
+    loadReviews();
+
+    // === 4. АВТОРИЗАЦИЯ (пока закомментирована, т.к. нет HTML) ===
+    // Когда добавите формы входа/кабинета — раскомментируйте и допишите.
 </script>
 </body>
 </html>
