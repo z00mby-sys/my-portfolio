@@ -533,3 +533,13 @@ a { color: var(--accent); }
 #services h2 {
     color: #d3b80a;
 }
+#about,
+#services {
+    background: rgba(255, 255, 255, 0.08);      /* полупрозрачный белый слой */
+    border: 1px solid rgba(255, 255, 255, 0.15); /* тонкая рамка */
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    backdrop-filter: blur(8px);                 /* размытие фона за блоком */
+    -webkit-backdrop-filter: blur(8px);         /* для Safari */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); /* лёгкая тень */
+}
