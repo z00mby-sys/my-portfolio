@@ -6,10 +6,13 @@
 
 /* ===== БАЗОВЫЕ СТИЛИ ===== */
 body {
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
-    color: #1f2937;
-    background: #f9fafb;
+    background-image:linear-gradient(rgba(15, 18, 40, 0.75), rgba(15, 18, 40, 0.75)),
+     url("images/bg.jpg");
+    background-size: cover;          /* картинка заполняет весь экран */
+    background-position: center;     /* центрируем */
+    background-repeat: no-repeat;    /* не повторяем */
+    background-attachment: fixed;    /* фон не двигается при прокрутке */
+    background-color: var(--bg);     /* запасной цвет, если картинка не загрузится */
 }
 
 a {
@@ -163,7 +166,7 @@ a { color: var(--accent); }
 /* ===== БОКОВОЕ МЕНЮ ===== */
 .sidebar {
     width: 260px;
-    background: var(--card-bg);
+    background: rgba(39, 44, 52, 0.85);
     padding: 2rem 1.5rem;
     border-right: 1px solid #e5e7eb;
     display: flex;
@@ -173,6 +176,7 @@ a { color: var(--accent); }
     top: 0;
     height: 100vh;
     overflow-y: auto;
+    backdrop-filter: blur(8px);
 }
 
 .sidebar-header {
