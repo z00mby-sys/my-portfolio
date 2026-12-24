@@ -152,7 +152,7 @@ img {
     }
 }
 body {
-    background: var(--bg);
+     background-color: var(--bg);   /* только цвет, НЕ трогаем background-image */
     color: var(--text);
 }
 a { color: var(--accent); }
