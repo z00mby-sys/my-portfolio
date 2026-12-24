@@ -6,18 +6,17 @@
 
 /* ===== БАЗОВЫЕ СТИЛИ ===== */
 body {
-    background-image:body {
     background-image: 
         linear-gradient(
             rgba(15, 18, 40, 0.2) 0%,
             rgba(15, 18, 40, 0.5) 50%,
             rgba(15, 18, 40, 0.85) 100%
         ),
-     url("images/bg.png");
-    background-size: cover;          /* картинка заполняет весь экран */
-    background-position: center;     /* центрируем */
-    background-repeat: no-repeat;    /* не повторяем */
-    background-attachment: fixed;    /* фон не двигается при прокрутке */
+        url("images/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 a {
