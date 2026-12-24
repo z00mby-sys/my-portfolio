@@ -151,7 +151,7 @@ img {
 @media (prefers-color-scheme: dark) {
     :root {
         --bg: #172138;
-        --text: #05ecc2;
+        --text: #756406;
         --accent: #091829;
         --card-bg: #272c34;
     }
@@ -435,26 +435,44 @@ a { color: var(--accent); }
 .review-form textarea {
     padding: 0.75rem;
     border-radius: 8px;
-    border: 1px solid #d1d5db;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     font-family: inherit;
     font-size: 1rem;
-    background: var(--card-bg);
+    background: rgba(255, 255, 255, 0.08);   /* полупрозрачный фон */
     color: var(--text);
+    backdrop-filter: blur(8px);                /* размытие фона за полем */
+    -webkit-backdrop-filter: blur(8px);        /* для Safari */
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.review-form input::placeholder,
+.review-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.55);          /* полупрозрачный placeholder */
+}
+
+.review-form input:focus,
+.review-form textarea:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.12);      /* чуть ярче при фокусе */
 }
 
 .review-form button {
     padding: 0.75rem;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
-    background: var(--accent);
-    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text);
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.2s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s;
 }
 
 .review-form button:hover {
-    opacity: 0.85;
+    background: rgba(255, 255, 255, 0.2);
+
 }
 .review-item {
     background: rgba(255, 255, 255, 0.05); /* чуть светлее фона */
@@ -475,4 +493,7 @@ a { color: var(--accent); }
 .review-date {
     color: #9ca3af;
     font-size: 0.8rem;
+}
+#about p {
+    color: #d3b80a;   /* белый — если хотите, замените на любой другой */
 }
