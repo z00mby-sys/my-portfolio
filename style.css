@@ -495,7 +495,7 @@ a { color: var(--accent); }
     font-size: 0.8rem;
 }
 #about p {
-    color: #d3b80a;   /* белый — если хотите, замените на любой другой */
+    color: #8a50d0;   /* белый — если хотите, замените на любой другой */
 }
 /* ===== РАЗНЫЕ ЦВЕТА ДЛЯ ПУНКТОВ МЕНЮ ===== */
 .sidebar-nav a[href="#about"] {
@@ -522,3 +522,14 @@ a { color: var(--accent); }
 .sidebar-nav a#open-contract:hover { color: #fbbf24; }
 .sidebar-nav a[href="#reviews"]:hover { color: #f472b6; }
 .sidebar-nav a[href="#contacts"]:hover { color: #c084fc; }
+
+#services li {
+    color: #38bdf8;   /* голубой — поменяйте на любой */
+}
+#about h2 {
+    color: #d3b80a;
+}
+
+#services h2 {
+    color: #d3b80a;
+}
