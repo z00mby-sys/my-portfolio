@@ -517,11 +517,11 @@ a { color: var(--accent); }
 .sidebar-nav a[href="#contacts"] {
     color: #c084fc; /* фиолетовый */
 }
-.sidebar-nav a[href="#about"]:hover { color: #60a5fa; }
-.sidebar-nav a[href="#services"]:hover { color: #34d399; }
-.sidebar-nav a#open-contract:hover { color: #fbbf24; }
-.sidebar-nav a[href="#reviews"]:hover { color: #f472b6; }
-.sidebar-nav a[href="#contacts"]:hover { color: #c084fc; }
+.sidebar-nav a[href="#about"]:hover { color: #583089; }
+.sidebar-nav a[href="#services"]:hover { color: #583089; }
+.sidebar-nav a#open-contract:hover { color: #583089; }
+.sidebar-nav a[href="#reviews"]:hover { color: #583089; }
+.sidebar-nav a[href="#contacts"]:hover { color: #583089; }
 
 #services li {
     color: #38bdf8;   /* голубой — поменяйте на любой */
