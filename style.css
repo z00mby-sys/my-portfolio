@@ -6,7 +6,13 @@
 
 /* ===== БАЗОВЫЕ СТИЛИ ===== */
 body {
-    background-image:linear-gradient(rgba(15, 18, 40, 0.75), rgba(15, 18, 40, 0.75)),
+    background-image:body {
+    background-image: 
+        linear-gradient(
+            rgba(15, 18, 40, 0.2) 0%,
+            rgba(15, 18, 40, 0.5) 50%,
+            rgba(15, 18, 40, 0.85) 100%
+        ),
      url("images/bg.png");
     background-size: cover;          /* картинка заполняет весь экран */
     background-position: center;     /* центрируем */
@@ -165,7 +171,7 @@ a { color: var(--accent); }
 /* ===== БОКОВОЕ МЕНЮ ===== */
 .sidebar {
     width: 260px;
-    background: rgba(39, 44, 52, 0.85);
+    background: rgba(39, 44, 52, 0.6);
     padding: 2rem 1.5rem;
     border-right: 1px solid #e5e7eb;
     display: flex;
